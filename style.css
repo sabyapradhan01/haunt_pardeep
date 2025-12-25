@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+html, body {
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* SCARY BACKGROUND */
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #2b0000, #000000 70%);
+    color: #ffdddd;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    overflow: hidden;
+    padding-bottom: 50px;
+}
+.main-image {
+    width: 220px;
+    height: auto;
+    margin: 20px auto;
+    display: block;
+    border-radius: 50%;
+
+    box-shadow: 
+        0 0 25px rgba(255, 0, 0, 0.6),
+        0 0 60px rgba(120, 0, 0, 0.4);
+    
+    transition:
+        filter 1.4s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 1.4s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+.main-image:hover {
+    filter:
+        brightness(0.35)
+        contrast(2)
+        saturate(0.4)
+        hue-rotate(-30deg);
+
+    transform: scale(1.05);
+    transition: all 1s ease;
+}
+
+
+
+
+/* BLOOD FOG EFFECT */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+    opacity: 0.35;
+    z-index: -1;
+}
+
+/* MAIN TITLE – BLOODY DRIP */
+h1 {
+    font-family: 'Nosifer', cursive;
+    font-size: 3.5rem;
+    color: #ff0000;
+    text-shadow:
+        0 0 10px #8b0000,
+        0 0 30px #ff0000;
+    animation: flicker 2s infinite;
+}
+
+/* HAUNTING TEXT */
+h2 {
+    font-family: 'Creepster', cursive;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: #ffb3b3;
+    text-shadow: 0 0 8px #4b0000;
+    animation: flicker 3s infinite;
+}
+
+/* BLOODY BUTTONS */
+button {
+    margin-top: 12px;
+    padding: 16px 38px;
+    font-size: 1.1rem;
+    font-family: 'Creepster', cursive;
+    color: #fff;
+    background: linear-gradient(180deg, #8b0000, #3b0000);
+    border: 2px solid #ff0000;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow:
+        0 0 15px #ff0000,
+        inset 0 0 10px #3b0000;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+/* BLOOD DRIP FROM BUTTON */
+button::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    bottom: -12px;
+    width: 6px;
+    height: 14px;
+    background: #8b0000;
+    border-radius: 50%;
+    animation: bloodDrip 1.8s infinite;
+}
+
+/* BUTTON HOVER – EVIL GLOW */
+button:hover {
+    transform: scale(1.08);
+    box-shadow:
+        0 0 25px #ff0000,
+        0 0 60px #8b0000;
+}
+
+/* REMOVE LINK STYLING */
+a {
+    text-decoration: none;
+}
+
+/* BLOOD DRIPPING ANIMATION */
+@keyframes bloodDrip {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+}
+
+/* TEXT FLICKER */
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    40% { opacity: 0.7; }
+    60% { opacity: 0.3; }
+}
+
+/* TITLE DRIP MOTION */
+@keyframes drip {
+    0% { letter-spacing: 3px; }
+    100% { letter-spacing: 6px; }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    h2 {
+        font-size: 1.3rem;
+    }
+    button {
+        width: 85%;
+    }
+}
